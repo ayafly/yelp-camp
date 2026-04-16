@@ -1,0 +1,78 @@
+<% layout('layouts/boilerplate') %>
+
+    <div class="row">
+        <h1 class="text-center">
+            <%= campground.title %>を編集
+        </h1>
+        <div class="offset-md-3 col-md-6">
+            <form action="/campgrounds/<%= campground._id %>?_method=PUT" method="POST" novalidate
+                class="validated-form" enctype="multipart/form-data">
+                <div class="mb-3"><label for="title" class="form-label">タイトル:</label>
+                    <input type="text" id="title" name="campground[title]" class="form-control"
+                        value="<%= campground.title %>" required>
+                    <div class="valid-feedback">
+                        ok!
+                    </div>
+                </div>
+                <div class="mb-3"><label for="location" class="form-label">場所:</label>
+                    <input type="text" id="location" name="campground[location]" class="form-control"
+                        value="<%= campground.location %>" required>
+                    <div class="valid-feedback">
+                        ok!
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="price" class="form-label">価格:</label>
+                    <div class="input-group">
+                        <span class="input-group-text" id="price-label">￥</span>
+                        <input type="text" class="form-control" id="price" placeholder="0" aria-label="価格"
+                            name="campground[price]" value="<%= campground.price %>" aria-describedby="price-label"
+                            required>
+                        <div class="valid-feedback">
+                            ok!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">説明:</label>
+                    <textarea id="description" name="campground[description]" class="form-control" rows="3" cols="50"
+                        required><%= campground.description %></textarea>
+                    <div class="valid-feedback">
+                        ok!
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">画像を追加アップロード:</label>
+
+                    <input type="file" id="image" name="images" class="form-control" multiple>
+                    <div class="valid-feedback">
+                        ok!
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="deleteImages" class="form-label">削除する画像を選択:</label>
+                    <div>
+                        <% campground.images.forEach((image, index)=> { %>
+                            <img src="<%= image.thumbnail %>" alt="Campground Image" class="img-thumbnail">
+                            <div class="form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="deleteImages[]"
+                                    value="<%= image.filename %>" id="image-<%= index %>">
+                            </div>
+                            <label class="form-check-label" for="image-<%= index %>">
+                                削除する
+                            </label>
+                            <% }); %>
+                    </div>
+                </div>
+
+
+                <div class="mb-3"><button type="submit" class="btn btn-info">キャンプ場を更新</button></div>
+
+            </form>
+
+
+            <a href="/campgrounds">キャンプ場一覧に戻る</a>
+        </div>
+    </div>
